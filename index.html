@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px;
+        font-family: sans-serif;
+      }
+      .info {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+      }
+      .artist {
+        width: 300px;
+        height: 50px;
+        border-radius: 10px;
+        font-size: 25px;
+      }
+      .name {
+        width: 300px;
+        height: 50px;
+        border-radius: 10px;
+        font-size: 25px;
+      }
+      button {
+        background-color: rgb(178, 178, 243);
+        font-size: 20px;
+        width: 150px;
+        height: 57px;
+        border-radius: 10px;
+        border: none;
+      }
+      button:hover {
+        background-color: rgb(123, 123, 241);
+      }
+      .text {
+        width: 800px;
+      }
+      .b {
+        width: 60px;
+        height: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="info">
+      <img class="b" src="dcf13a4eb70afaed33339b5b5a79f774.jpg" />
+
+      <input class="artist" type="text" placeholder="Type the artist .." />
+      <input class="name" type="text" placeholder="Type the title .." />
+      <button>Search</button>
+    </div>
+    <div class="lyrics"></div>
+    <script>
+      const artist = document.querySelector(".artist");
+      const name = document.querySelector(".name");
+      const button = document.querySelector("button");
+      const lyrics = document.querySelector(".lyrics");
+
+      button.addEventListener("click", async function addSong() {
+        artistt = artist.value;
+        namee = name.value;
+        const URL = `https://api.lyrics.ovh/v1/${artistt}/${namee}`;
+
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        const text = document.createElement("div");
+
+        text.innerHTML = ` <div class="text">
+        <h1>${artistt}</h1>
+        <h1 style="color: rgb(56, 134, 187)">${namee}</h1>
+        <h2>${data.lyrics}</h2>
+      </div>`;
+        lyrics.appendChild(text);
+      });
+    </script>
+  </body>
+</html>
